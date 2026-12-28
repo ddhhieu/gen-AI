@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS GAMING - Khám Phá Thế Giới Game Đỉnh Cao</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Google: Orbitron (cho tiêu đề gaming) và Inter (cho nội dung) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome cho các biểu tượng -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        gaming: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#07090f',
+                            card: '#0f1422',
+                            border: '#1e293b',
+                            cyan: '#00f0ff',
+                            purple: '#b026ff',
+                            pink: '#ff0055',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cyber-dark text-slate-200 font-sans antialiased selection:bg-cyber-cyan selection:text-cyber-dark overflow-x-hidden">
+
+    <!-- Hộp thông báo tùy chỉnh (Thay thế alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG (NAVBAR) -->
+    <header id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 bg-cyber-dark/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyber-cyan to-cyber-purple flex items-center justify-center text-cyber-dark font-gaming font-black text-xl shadow-[0_0_15px_rgba(0,240,255,0.5)] group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <span class="font-gaming font-extrabold text-xl sm:text-2xl tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-cyber-cyan to-cyber-purple">
+                        NEXUS<span class="text-cyber-cyan">.GG</span>
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-white hover:text-cyber-cyan transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-cyber-cyan after:scale-x-100 after:transition-transform">Trang chủ</a>
+                    <a href="#featured" class="text-sm font-medium text-slate-300 hover:text-cyber-cyan transition-colors py-2">Game nổi bật</a>
+                    <a href="#charts" class="text-sm font-medium text-slate-300 hover:text-cyber-cyan transition-colors py-2">Bảng xếp hạng</a>
+                    <a href="#news" class="text-sm font-medium text-slate-300 hover:text-cyber-cyan transition-colors py-2">Tin tức & Sự kiện</a>
+                    <a href="#community" class="text-sm font-medium text-slate-300 hover:text-cyber-cyan transition-colors py-2">Cộng đồng</a>
+                </nav>
+
+                <!-- Nút hành động Desktop -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openAiTermsModal()" class="px-3.5 py-2 rounded-xl bg-cyber-purple/15 border border-cyber-purple/40 hover:bg-cyber-purple/30 text-cyber-purple hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5" title="Điều khoản AI tại Việt Nam">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>Điều khoản AI</span>
+                    </button>
+                    <button onclick="showToast('Tính năng tìm kiếm nhanh đã sẵn sàng!', 'info')" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-cyber-cyan transition-colors" title="Tìm kiếm">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <button onclick="openAuthModal()" class="px-5 py-2.5 rounded-xl font-gaming text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-cyber-cyan to-blue-600 text-cyber-dark hover:shadow-[0_0_20px_rgba(0,240,255,0.6)] transition-all transform hover:-translate-y-0.5">
+                        Đăng Nhập
+                    </button>
+                </div>
+
+                <!-- Nút Menu Mobile -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button onclick="openAiTermsModal()" class="p-2.5 rounded-xl bg-cyber-purple/20 text-cyber-purple border border-cyber-purple/40" title="Điều khoản AI">
+                        <i class="fa-solid fa-robot"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-3 rounded-xl bg-white/5 text-slate-200 hover:text-cyber-cyan focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-card/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-cyber-cyan bg-white/5">Trang chủ</a>
+            <a href="#featured" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Game nổi bật</a>
+            <a href="#charts" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Bảng xếp hạng</a>
+            <a href="#news" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Tin tức & Sự kiện</a>
+            <a href="#community" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-300 hover:text-white hover:bg-white/5">Cộng đồng</a>
+            <button onclick="openAiTermsModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full text-left px-4 py-3 rounded-xl text-base font-medium text-cyber-purple hover:bg-white/5 flex items-center gap-2">
+                <i class="fa-solid fa-robot"></i> Điều khoản AI (Việt Nam)
+            </button>
+            <div class="pt-3 border-t border-white/10">
+                <button onclick="openAuthModal()" class="w-full py-3 rounded-xl font-gaming text-sm font-bold tracking-wider uppercase bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white shadow-lg">
+                    Tham Gia Ngay
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. BANNER CHÍNH (HERO SECTION) -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-32 overflow-hidden min-h-[90vh] flex items-center">
+        <!-- Hiệu ứng nền ánh sáng Neon & Lưới Cyberpunk -->
+        <div class="absolute inset-0 z-0">
+            <!-- Ảnh nền có fallback -->
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/07090f/00f0ff?text=CYBER+ODYSSEY+2099';"
+                 alt="Cyberpunk Arena" 
+                 class="w-full h-full object-cover opacity-25 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark via-cyber-dark/80 to-cyber-dark/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-cyber-dark via-cyber-dark/70 to-transparent"></div>
+            <!-- Quầng sáng Neon -->
+            <div class="absolute top-1/4 -left-20 w-96 h-96 bg-cyber-cyan/20 rounded-full blur-[120px] animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 right-0 w-96 h-96 bg-cyber-purple/25 rounded-full blur-[130px] animate-pulse-slow"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Cột nội dung trái -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan text-xs font-gaming tracking-widest uppercase">
+                        <span class="w-2 h-2 rounded-full bg-cyber-cyan animate-ping"></span>
+                        Siêu Phẩm Bom Tấn 2026
+                    </div>
+                    
+                    <h1 class="font-gaming text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight text-white leading-tight">
+                        AETHERIA: <br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyber-cyan via-blue-400 to-cyber-purple">
+                            NEON REBELLION
+                        </span>
+                    </h1>
+                    
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Bước vào thế giới mở tương lai đầy rẫy âm mưu công nghệ. Tùy biến cơ thể cơ khí, làm chủ vũ khí plasma và định đoạt số phận của thành phố ngầm Neo-Saigon.
+                    </p>
+
+                    <!-- Thông số nhanh -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-6 pt-2 text-sm text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-star text-yellow-400"></i>
+                            <span class="text-white font-semibold">4.9/5</span> (128K Đánh giá)
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-desktop text-cyber-cyan"></i>
+                            <span>PC • PS5 • Xbox Series X</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-users text-cyber-purple"></i>
+                            <span>Online Co-op / PvP</span>
+                        </div>
+                    </div>
+
+                    <!-- Các nút hành động -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#featured" class="w-full sm:w-auto px-8 py-4 rounded-xl font-gaming font-bold text-sm uppercase tracking-wider bg-gradient-to-r from-cyber-cyan to-blue-600 text-cyber-dark hover:shadow-[0_0_25px_rgba(0,240,255,0.6)] transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-rocket"></i> Khám Phá Ngay
+                        </a>
+                        <button onclick="openTrailerModal('AETHERIA: NEON REBELLION')" class="w-full sm:w-auto px-8 py-4 rounded-xl font-gaming font-bold text-sm uppercase tracking-wider bg-white/5 hover:bg-white/15 border border-white/20 hover:border-cyber-purple text-white transition-all flex items-center justify-center gap-3 backdrop-blur-sm">
+                            <i class="fa-solid fa-play text-cyber-pink"></i> Xem Trailer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột thẻ nổi 3D bên phải -->
+                <div class="lg:col-span-5 hidden sm:block">
+                    <div class="relative mx-auto max-w-md animate-float">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-pink rounded-2xl blur opacity-60"></div>
+                        <div class="relative bg-cyber-card border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f1422/b026ff?text=AETHERIA+EDITION';"
+                                 alt="Aetheria Cover" 
+                                 class="w-full h-72 object-cover">
+                            <div class="p-6 space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="px-3 py-1 rounded-lg bg-cyber-pink/20 text-cyber-pink text-xs font-bold uppercase">Mùa 4: Khởi Nguyên</span>
+                                    <span class="font-gaming text-cyber-cyan font-bold">MIỄN PHÍ CHƠI</span>
+                                </div>
+                                <h3 class="font-gaming text-xl font-bold text-white">Gói Trang Bị Cyber-Samurai</h3>
+                                <p class="text-xs text-slate-400">Đăng nhập hôm nay để nhận miễn phí thanh kiếm Katana Ánh Sáng và bộ giáp Titan độc quyền.</p>
+                                <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-cyber-cyan to-cyber-purple h-full w-4/5"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-slate-400">
+                                    <span>Người chơi trực tuyến</span>
+                                    <span class="text-emerald-400 font-semibold">● 342,890 đang chơi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KHU VỰC GAME NỔI BẬT (FEATURED GAMES) -->
+    <section id="featured" class="py-20 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Tiêu đề & Bộ lọc -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-cyber-cyan font-gaming text-xs tracking-widest uppercase">Thư Viện Tuyển Chọn</span>
+                    <h2 class="font-gaming text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                        GAME <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-cyber-purple">NỔI BẬT</span>
+                    </h2>
+                </div>
+
+                <!-- Các nút lọc thể loại -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyber-cyan text-cyber-dark shadow-[0_0_15px_rgba(0,240,255,0.4)] transition-all">
+                        Tất cả
+                    </button>
+                    <button data-filter="RPG" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyber-card text-slate-300 border border-white/10 hover:border-cyber-cyan/50 transition-all">
+                        Nhập vai RPG
+                    </button>
+                    <button data-filter="FPS" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyber-card text-slate-300 border border-white/10 hover:border-cyber-cyan/50 transition-all">
+                        Bắn súng FPS
+                    </button>
+                    <button data-filter="Strategy" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyber-card text-slate-300 border border-white/10 hover:border-cyber-cyan/50 transition-all">
+                        Chiến thuật
+                    </button>
+                    <button data-filter="Indie" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyber-card text-slate-300 border border-white/10 hover:border-cyber-cyan/50 transition-all">
+                        Indie
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lưới hiển thị các thẻ Game -->
+            <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Nội dung thẻ game sẽ được render bằng JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BẢNG XẾP HẠNG GAME HOT TRONG TUẦN (TOP CHARTS) -->
+    <section id="charts" class="py-20 bg-cyber-card/40 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-cyber-purple font-gaming text-xs tracking-widest uppercase">Xu Hướng Tuần Này</span>
+                <h2 class="font-gaming text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                    BẢNG XẾP HẠNG <span class="text-cyber-cyan">TOP TRENDING</span>
+                </h2>
+                <p class="text-slate-400 text-sm mt-3">Dữ liệu được cập nhật theo thời gian thực dựa trên lượng người chơi đồng thời và đánh giá từ cộng đồng.</p>
+            </div>
+
+            <div class="bg-cyber-card border border-white/10 rounded-2xl overflow-hidden shadow-xl">
+                <div class="divide-y divide-white/10" id="top-charts-list">
+                    <!-- Danh sách bảng xếp hạng render bằng JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. KHU VỰC BÌNH CHỌN GAME CỦA NĂM (TƯƠNG TÁC TRỰC TIẾP) -->
+    <section id="community" class="py-20 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyber-purple/10 rounded-full blur-[150px] pointer-events-none"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-gradient-to-br from-cyber-card via-[#131a2e] to-cyber-card border border-cyber-purple/30 rounded-3xl p-6 sm:p-10 shadow-[0_0_40px_rgba(176,38,255,0.15)]">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyber-purple/20 text-cyber-purple text-xs font-gaming font-bold uppercase mb-2">
+                            <i class="fa-solid fa-trophy"></i> Nexus Awards 2026
+                        </div>
+                        <h2 class="font-gaming text-2xl sm:text-3xl font-extrabold text-white">
+                            BÌNH CHỌN <span class="text-cyber-cyan">GAME CỦA NĂM</span>
+                        </h2>
+                    </div>
+                    <div class="text-sm text-slate-400">
+                        Tổng phiếu bầu: <span id="total-votes-count" class="font-gaming text-white font-bold text-lg">14,520</span>
+                    </div>
+                </div>
+
+                <!-- Danh sách ứng cử viên bình chọn -->
+                <div id="voting-container" class="space-y-4">
+                    <!-- Render bằng JavaScript -->
+                </div>
+
+                <p class="text-xs text-slate-400 mt-6 text-center">
+                    * Nhấn vào tựa game yêu thích của bạn để bỏ phiếu và nhận huy hiệu "Nhà Phê Bình Tiên Phong".
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TIN TỨC ESPORTS & CẬP NHẬT MỚI NHẤT -->
+    <section id="news" class="py-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-cyber-pink font-gaming text-xs tracking-widest uppercase">Bản Tin 24/7</span>
+                    <h2 class="font-gaming text-3xl sm:text-4xl font-extrabold text-white mt-2">
+                        TIN TỨC <span class="text-cyber-purple">ESPORTS</span> & SỰ KIỆN
+                    </h2>
+                </div>
+                <button onclick="showToast('Đang tải thêm tin tức mới nhất...', 'info')" class="text-sm font-semibold text-cyber-cyan hover:text-white transition-colors flex items-center gap-2 self-start sm:self-auto">
+                    Xem tất cả bài viết <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tin 1 -->
+                <article class="bg-cyber-card border border-white/10 rounded-2xl overflow-hidden group hover:border-cyber-cyan/50 transition-all flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x450/0f1422/00f0ff?text=ESPORTS+FINALS';"
+                             alt="Giải đấu Esports" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-cyber-pink text-white text-xs font-bold uppercase">Esports</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-xs text-slate-400 mb-2"><i class="fa-regular fa-clock mr-1"></i> 2 giờ trước</div>
+                            <h3 class="font-bold text-lg text-white group-hover:text-cyber-cyan transition-colors line-clamp-2">
+                                Chung Kết Thế Giới Cyber-Valor: Đội Tuyển Việt Nam Tạo Địa Chấn Tại Tứ Kết
+                            </h3>
+                            <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                                Với chiến thuật táo bạo ở bản đồ Neon Docks, đại diện Việt Nam đã đánh bại đương kim vô địch với tỷ số nghẹt thở 2-1.
+                            </p>
+                        </div>
+                        <button onclick="showToast('Đang mở bài viết chi tiết...', 'info')" class="text-xs font-gaming uppercase tracking-wider text-cyber-cyan hover:underline flex items-center gap-2">
+                            Đọc tiếp <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Tin 2 -->
+                <article class="bg-cyber-card border border-white/10 rounded-2xl overflow-hidden group hover:border-cyber-purple/50 transition-all flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x450/0f1422/b026ff?text=PATCH+UPDATE';"
+                             alt="Bản cập nhật mới" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-cyber-purple text-white text-xs font-bold uppercase">Cập Nhật</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-xs text-slate-400 mb-2"><i class="fa-regular fa-clock mr-1"></i> 5 giờ trước</div>
+                            <h3 class="font-bold text-lg text-white group-hover:text-cyber-purple transition-colors line-clamp-2">
+                                Bản Cập Nhật 3.5 Của Elden Starlight Hé Lộ Vùng Đất Hư Không Mới
+                            </h3>
+                            <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                                Hơn 20 giờ chơi cốt truyện mới, 8 trùm cuối đầy thử thách cùng hệ thống chế tạo vũ khí nguyên tố sẽ ra mắt vào cuối tuần này.
+                            </p>
+                        </div>
+                        <button onclick="showToast('Đang mở ghi chú bản vá 3.5...', 'info')" class="text-xs font-gaming uppercase tracking-wider text-cyber-purple hover:underline flex items-center gap-2">
+                            Đọc tiếp <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Tin 3 -->
+                <article class="bg-cyber-card border border-white/10 rounded-2xl overflow-hidden group hover:border-cyber-cyan/50 transition-all flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x450/0f1422/ff0055?text=HARDWARE+TECH';"
+                             alt="Công nghệ gaming" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold uppercase">Công Nghệ</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-xs text-slate-400 mb-2"><i class="fa-regular fa-clock mr-1"></i> 1 ngày trước</div>
+                            <h3 class="font-bold text-lg text-white group-hover:text-cyber-cyan transition-colors line-clamp-2">
+                                Công Nghệ Ray-Tracing Thế Hệ Mới Giúp Tăng 40% Tốc Độ Khung Hình
+                            </h3>
+                            <p class="text-sm text-slate-400 mt-2 line-clamp-3">
+                                Trải nghiệm ánh sáng phản chiếu chân thực trên mọi bề mặt kim loại ướt mưa mà không làm giảm hiệu năng trên các dòng máy tầm trung.
+                            </p>
+                        </div>
+                        <button onclick="showToast('Đang mở bài phân tích công nghệ...', 'info')" class="text-xs font-gaming uppercase tracking-wider text-cyber-cyan hover:underline flex items-center gap-2">
+                            Đọc tiếp <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER (CHÂN TRANG) -->
+    <footer class="bg-[#04060a] border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Cột 1: Thương hiệu -->
+                <div class="space-y-4">
+                    <a href="#home" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyber-cyan to-cyber-purple flex items-center justify-center text-cyber-dark font-gaming font-black">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <span class="font-gaming font-extrabold text-xl tracking-wider text-white">
+                            NEXUS<span class="text-cyber-cyan">.GG</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Nền tảng khám phá game, cập nhật tin tức Esports và kết nối cộng đồng game thủ hiện đại hàng đầu Việt Nam.
+                    </p>
+                    <div class="flex gap-3 pt-2">
+                        <a href="#community" aria-label="Discord" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-cyber-purple hover:text-white text-slate-400 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-discord"></i>
+                        </a>
+                        <a href="#community" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-cyber-pink hover:text-white text-slate-400 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#community" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-cyber-cyan hover:text-cyber-dark text-slate-400 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#community" aria-label="Twitch" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-purple-600 hover:text-white text-slate-400 flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-twitch"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Khám phá -->
+                <div>
+                    <h4 class="font-gaming font-bold text-white uppercase tracking-wider text-sm mb-4">Khám Phá</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#featured" class="hover:text-cyber-cyan transition-colors">Thư viện Game</a></li>
+                        <li><a href="#charts" class="hover:text-cyber-cyan transition-colors">Bảng xếp hạng tuần</a></li>
+                        <li><a href="#community" class="hover:text-cyber-cyan transition-colors">Bình chọn Game của năm</a></li>
+                        <li><a href="#news" class="hover:text-cyber-cyan transition-colors">Giải đấu Esports</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 3: Hỗ trợ -->
+                <div>
+                    <h4 class="font-gaming font-bold text-white uppercase tracking-wider text-sm mb-4">Hỗ Trợ & Pháp Lý</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#home" class="hover:text-cyber-cyan transition-colors">Trung tâm trợ giúp</a></li>
+                        <li><a href="#home" class="hover:text-cyber-cyan transition-colors">Quy tắc cộng đồng</a></li>
+                        <li><button onclick="openAiTermsModal()" class="hover:text-cyber-purple text-cyber-purple/90 font-medium transition-colors text-left">Điều khoản AI tại Việt Nam</button></li>
+                        <li><a href="#home" class="hover:text-cyber-cyan transition-colors">Điều khoản dịch vụ</a></li>
+                        <li><a href="#home" class="hover:text-cyber-cyan transition-colors">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 4: Đăng ký nhận tin -->
+                <div>
+                    <h4 class="font-gaming font-bold text-white uppercase tracking-wider text-sm mb-4">Nhận Giftcode & Tin Hot</h4>
+                    <p class="text-sm text-slate-400 mb-4">Đăng ký email để không bỏ lỡ các đợt phát code game miễn phí hàng tuần.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex flex-col gap-2">
+                        <input type="email" required placeholder="Nhập email của bạn..." class="w-full px-4 py-3 rounded-xl bg-cyber-card border border-white/10 text-sm text-white focus:outline-none focus:border-cyber-cyan">
+                        <button type="submit" class="w-full py-3 rounded-xl font-gaming text-xs font-bold uppercase tracking-wider bg-cyber-cyan text-cyber-dark hover:bg-white transition-colors">
+                            Đăng Ký Ngay
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 NEXUS GAMING. Thiết kế dành cho cộng đồng đam mê trò chơi điện tử.</p>
+                <p class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                    Tuân thủ quy định AI & Bảo vệ dữ liệu cá nhân tại Việt Nam.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- THANH XÁC NHẬN ĐIỀU KHOẢN AI (HIỂN THỊ KHI CHƯA XÁC NHẬN) -->
+    <div id="ai-consent-banner" class="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-40 hidden bg-cyber-card/95 backdrop-blur-xl border border-cyber-purple/50 rounded-2xl p-5 shadow-[0_0_30px_rgba(176,38,255,0.25)]">
+        <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyber-purple/20 text-cyber-purple flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-shield-halved text-lg"></i>
+            </div>
+            <div class="space-y-2.5">
+                <h4 class="font-gaming text-xs font-bold uppercase tracking-wider text-white">Thông Báo Tuân Thủ AI (Việt Nam)</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    NEXUS GAMING sử dụng công nghệ Trí tuệ nhân tạo (AI) để gợi ý game và hỗ trợ người dùng, tuân thủ đầy đủ quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân và minh bạch AI.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button onclick="acceptAiTerms()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyber-cyan to-blue-600 text-cyber-dark font-gaming text-[11px] font-bold uppercase hover:shadow-[0_0_15px_rgba(0,240,255,0.4)] transition-all">
+                        Tôi Đồng Ý
+                    </button>
+                    <button onclick="openAiTermsModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors">
+                        Xem Chi Tiết
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ĐIỀU KHOẢN AI TẠI VIỆT NAM -->
+    <div id="ai-terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="bg-cyber-card border border-cyber-purple/50 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-[0_0_60px_rgba(176,38,255,0.25)]">
+            <!-- Header -->
+            <div class="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#0b0f1a]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyber-purple/20 border border-cyber-purple/40 text-cyber-purple flex items-center justify-center">
+                        <i class="fa-solid fa-robot text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-gaming text-base sm:text-lg font-bold text-white">ĐIỀU KHOẢN SỬ DỤNG AI TẠI VIỆT NAM</h3>
+                        <p class="text-xs text-slate-400">Cập nhật lần cuối: Tháng 12/2026 • Áp dụng trên toàn hệ thống NEXUS.GG</p>
+                    </div>
+                </div>
+                <button onclick="closeAiTermsModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-cyber-pink text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Nội dung điều khoản (cuộn được) -->
+            <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-300 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-cyber-cyan/5 border border-cyber-cyan/25 text-xs sm:text-sm">
+                    <p class="text-cyber-cyan font-semibold mb-1"><i class="fa-solid fa-circle-info mr-1.5"></i> Căn cứ pháp lý áp dụng:</p>
+                    <p>Các điều khoản này được xây dựng phù hợp với <strong>Luật Công nghiệp Công nghệ số</strong>, <strong>Luật Giao dịch điện tử</strong>, <strong>Luật An ninh mạng</strong> và các quy định về <strong>Bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP)</strong> hiện hành tại nước Cộng hòa Xã hội Chủ nghĩa Việt Nam.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-gaming text-xs sm:text-sm font-bold text-white uppercase flex items-center gap-2">
+                        <span class="text-cyber-cyan">01.</span> Minh bạch & Gắn nhãn nội dung AI
+                    </h4>
+                    <p>Mọi nội dung, hình ảnh minh họa, bản tóm tắt tin tức hoặc gợi ý trò chơi trên NEXUS GAMING có sự tham gia tạo sinh của Trí tuệ nhân tạo (AI) đều được gắn nhãn nhận diện rõ ràng. Người dùng có quyền được biết khi đang tương tác với hệ thống tự động hoặc trợ lý ảo AI.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-gaming text-xs sm:text-sm font-bold text-white uppercase flex items-center gap-2">
+                        <span class="text-cyber-cyan">02.</span> Bảo vệ dữ liệu cá nhân & Quyền riêng tư
+                    </h4>
+                    <p>Hệ thống AI chỉ xử lý dữ liệu hành vi ẩn danh (như thể loại game yêu thích, lịch sử bình chọn) nhằm tối ưu hóa trải nghiệm người dùng. Chúng tôi <strong>không</strong> sử dụng thông tin định danh cá nhân (CMND/CCCD, số điện thoại, dữ liệu sinh trắc học) để huấn luyện mô hình AI khi chưa có sự đồng ý rõ ràng từ người dùng.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-gaming text-xs sm:text-sm font-bold text-white uppercase flex items-center gap-2">
+                        <span class="text-cyber-cyan">03.</span> Các hành vi bị nghiêm cấm khi sử dụng AI
+                    </h4>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+                        <li>Sử dụng công cụ AI để tạo ra hoặc phát tán nội dung giả mạo (Deepfake), xuyên tạc lịch sử, vi phạm thuần phong mỹ tục hoặc pháp luật Việt Nam.</li>
+                        <li>Sử dụng AI/bot tự động để gian lận (cheat/hack), thao túng kết quả bình chọn <em>Game của Năm</em> hoặc tấn công hệ thống máy chủ.</li>
+                        <li>Tạo ra mã độc, phần mềm gián điệp hoặc thu thập trái phép dữ liệu của cộng đồng game thủ khác.</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-gaming text-xs sm:text-sm font-bold text-white uppercase flex items-center gap-2">
+                        <span class="text-cyber-cyan">04.</span> Trách nhiệm của người dùng & Lưu trữ dữ liệu
+                    </h4>
+                    <p>Người dùng chịu hoàn toàn trách nhiệm trước pháp luật đối với các nội dung do mình sử dụng AI tạo ra và đăng tải trên diễn đàn cộng đồng. Các dữ liệu quan trọng phát sinh từ dịch vụ tại Việt Nam được ưu tiên lưu trữ và bảo mật theo tiêu chuẩn an ninh mạng quốc gia.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-gaming text-xs sm:text-sm font-bold text-white uppercase flex items-center gap-2">
+                        <span class="text-cyber-cyan">05.</span> Quyền khiếu nại & Yêu cầu xóa dữ liệu
+                    </h4>
+                    <p>Bạn có toàn quyền yêu cầu xem, chỉnh sửa, rút lại sự đồng ý hoặc xóa dữ liệu cá nhân đã cung cấp cho hệ thống AI của NEXUS GAMING bất kỳ lúc nào thông qua Trung tâm trợ giúp.</p>
+                </div>
+            </div>
+
+            <!-- Footer modal -->
+            <div class="px-6 py-4 border-t border-white/10 bg-[#0b0f1a] flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">Bằng việc nhấn đồng ý, bạn xác nhận đã đọc và hiểu các điều khoản trên.</span>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button onclick="closeAiTermsModal()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
+                        Đóng
+                    </button>
+                    <button onclick="acceptAiTerms()" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl font-gaming text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-cyber-cyan to-blue-600 text-cyber-dark hover:shadow-[0_0_20px_rgba(0,240,255,0.5)] transition-all">
+                        Đồng Ý & Tiếp Tục
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CHI TIẾT GAME -->
+    <div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-cyber-card border border-cyber-cyan/40 rounded-3xl max-w-2xl w-full overflow-hidden shadow-[0_0_50px_rgba(0,240,255,0.2)] transform transition-all">
+            <div class="relative h-64">
+                <img id="modal-game-img" src="" alt="Game Cover" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-cyber-card via-cyber-card/40 to-transparent"></div>
+                <button onclick="closeGameModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-cyber-pink flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="absolute bottom-4 left-6">
+                    <span id="modal-game-genre" class="px-3 py-1 rounded-lg bg-cyber-cyan text-cyber-dark text-xs font-bold uppercase"></span>
+                    <h3 id="modal-game-title" class="font-gaming text-2xl sm:text-3xl font-extrabold text-white mt-2"></h3>
+                </div>
+            </div>
+            <div class="p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10 text-sm">
+                    <div class="flex items-center gap-4">
+                        <span class="text-yellow-400 font-bold"><i class="fa-solid fa-star mr-1"></i> <span id="modal-game-rating"></span></span>
+                        <span class="text-slate-400"><i class="fa-solid fa-building mr-1 text-cyber-purple"></i> <span id="modal-game-dev"></span></span>
+                    </div>
+                    <span id="modal-game-price" class="font-gaming font-bold text-lg text-cyber-cyan"></span>
+                </div>
+                <p id="modal-game-desc" class="text-slate-300 text-sm leading-relaxed"></p>
+                
+                <!-- Cấu hình đề nghị -->
+                <div class="bg-white/5 rounded-xl p-4 space-y-2">
+                    <h4 class="text-xs font-gaming uppercase text-cyber-cyan">Cấu hình đề nghị (PC)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400">
+                        <div><strong class="text-slate-200">CPU:</strong> Intel Core i7 / Ryzen 7</div>
+                        <div><strong class="text-slate-200">GPU:</strong> RTX 4060 / RX 7700 XT</div>
+                        <div><strong class="text-slate-200">RAM:</strong> 16 GB DDR5</div>
+                        <div><strong class="text-slate-200">Dung lượng:</strong> 65 GB SSD</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="downloadGameAction()" class="flex-1 py-3.5 rounded-xl font-gaming text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-cyber-cyan to-blue-600 text-cyber-dark hover:shadow-[0_0_20px_rgba(0,240,255,0.5)] transition-all">
+                        <i class="fa-solid fa-download mr-2"></i> Tải Game Ngay
+                    </button>
+                    <button onclick="closeGameModal()" class="px-6 py-3.5 rounded-xl font-gaming text-xs font-bold uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white transition-colors">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TRAILER GIẢ LẬP -->
+    <div id="trailer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="bg-cyber-card border border-cyber-purple/50 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <h3 id="trailer-title" class="font-gaming text-lg font-bold text-white">Official Gameplay Trailer</h3>
+                <button onclick="closeTrailerModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-cyber-pink text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="relative aspect-video bg-black flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80" alt="Trailer Preview" class="absolute inset-0 w-full h-full object-cover opacity-30">
+                <div class="relative z-10 space-y-4">
+                    <div class="w-20 h-20 rounded-full bg-cyber-cyan/20 border-2 border-cyber-cyan flex items-center justify-center mx-auto animate-pulse">
+                        <i class="fa-solid fa-film text-3xl text-cyber-cyan"></i>
+                    </div>
+                    <h4 class="font-gaming text-xl text-white">Đang Phát Trực Tiếp Trailer 4K HDR</h4>
+                    <p class="text-sm text-slate-300 max-w-md mx-auto">Trải nghiệm đồ họa Ray-Tracing đỉnh cao và những pha hành động mãn nhãn trong thế giới mở Aetheria.</p>
+                    <div class="w-64 mx-auto bg-white/20 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-cyber-cyan h-full w-2/3 animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC -->
+    <script>
+        // 1. DỮ LIỆU GAME NỔI BẬT
+        const gamesData = [
+            {
+                id: 1,
+                title: "Aetheria: Neon Rebellion",
+                genre: "RPG",
+                genreLabel: "Nhập vai RPG",
+                rating: 4.9,
+                price: "Miễn phí",
+                dev: "CyberForge Studio",
+                image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Nhập vai thợ săn tiền thưởng trong thành phố tương lai rực rỡ ánh đèn neon và những bí mật công nghệ.",
+                fullDesc: "Aetheria: Neon Rebellion đưa bạn vào vai một lính đánh thuê sở hữu bộ não cấy ghép AI. Khám phá thế giới mở rộng lớn, nâng cấp kỹ năng chiến đấu và lựa chọn phe phái để thay đổi cục diện thành phố Neo-Saigon."
+            },
+            {
+                id: 2,
+                title: "Apex Protocol: Zero Hour",
+                genre: "FPS",
+                genreLabel: "Bắn súng FPS",
+                rating: 4.8,
+                price: "Miễn phí",
+                dev: "Vanguard Interactive",
+                image: "https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Tựa game bắn súng chiến thuật 5v5 nhịp độ cao với hệ thống đặc vụ sở hữu năng lực độc nhất.",
+                fullDesc: "Phối hợp đồng đội, kiểm soát bản đồ và thực hiện những pha xử lý xuất thần. Apex Protocol mang đến cơ chế bắn súng chuẩn xác từng milimet cùng giải đấu Esports chuyên nghiệp toàn cầu."
+            },
+            {
+                id: 3,
+                title: "Galactic Dominion IV",
+                genre: "Strategy",
+                genreLabel: "Chiến thuật",
+                rating: 4.7,
+                price: "490.000₫",
+                dev: "Stellar Mind",
+                image: "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Xây dựng đế chế liên ngân hà, ngoại giao, nghiên cứu công nghệ và chỉ huy hạm đội hàng ngàn chiến hạm.",
+                fullDesc: "Làm chủ thiên hà rộng lớn với hàng trăm hệ sao. Bạn sẽ chọn con đường hòa bình thông qua thương mại hay chinh phạt mọi nền văn minh bằng hạm đội vũ trụ tối tân?"
+            },
+            {
+                id: 4,
+                title: "Shadow of Hollow Lantern",
+                genre: "Indie",
+                genreLabel: "Indie",
+                rating: 4.9,
+                price: "220.000₫",
+                dev: "Moonlight Pixel",
+                image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Hành trình phiêu lưu giải đố đầy cảm xúc trong khu rừng cổ tích huyền bí với đồ họa vẽ tay tuyệt đẹp.",
+                fullDesc: "Cầm trên tay chiếc đèn lồng linh hồn, bạn phải vượt qua những cạm bẫy bóng tối, giải mã cổ ngữ và khôi phục ánh sáng cho vương quốc bị lãng quên."
+            },
+            {
+                id: 5,
+                title: "Elden Starlight: Chronicles",
+                genre: "RPG",
+                genreLabel: "Nhập vai RPG",
+                rating: 4.8,
+                price: "790.000₫",
+                dev: "Mythic Realms",
+                image: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Chinh phục những con rồng cổ đại và khám phá lục địa giả tưởng rộng lớn đầy rẫy phép thuật.",
+                fullDesc: "Hệ thống chiến đấu hành động mãn nhãn kết hợp cốt truyện có chiều sâu. Tự do xây dựng nhân vật từ hiệp sĩ giáp nặng đến pháp sư điều khiển nguyên tố."
+            },
+            {
+                id: 6,
+                title: "Mecha Tactics Arena",
+                genre: "Strategy",
+                genreLabel: "Chiến thuật",
+                rating: 4.6,
+                price: "350.000₫",
+                dev: "IronGear Labs",
+                image: "https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=800&q=80",
+                shortDesc: "Đấu trường chiến thuật theo lượt nơi bạn lắp ráp và điều khiển đội hình người máy khổng lồ.",
+                fullDesc: "Từng bước di chuyển đều mang tính quyết định. Tận dụng địa hình, thời tiết và vũ khí hạng nặng của các chiến giáp Mecha để đánh bại đối thủ."
+            }
+        ];
+
+        // 2. DỮ LIỆU BẢNG XẾP HẠNG TUẦN
+        const topChartsData = [
+            { rank: 1, title: "Aetheria: Neon Rebellion", genre: "Nhập vai RPG", players: "342,890", trend: "up", change: "+12%" },
+            { rank: 2, title: "Apex Protocol: Zero Hour", genre: "Bắn súng FPS", players: "289,410", trend: "up", change: "+8%" },
+            { rank: 3, title: "Elden Starlight: Chronicles", genre: "Nhập vai RPG", players: "195,200", trend: "same", change: "0%" },
+            { rank: 4, title: "Shadow of Hollow Lantern", genre: "Indie / Phiêu lưu", players: "142,650", trend: "up", change: "+24%" },
+            { rank: 5, title: "Galactic Dominion IV", genre: "Chiến thuật", players: "98,320", trend: "down", change: "-3%" }
+        ];
+
+        // 3. DỮ LIỆU BÌNH CHỌN GAME CỦA NĂM
+        let votingData = [
+            { id: 'v1', name: "Aetheria: Neon Rebellion", votes: 6420, color: "from-cyber-cyan to-blue-500" },
+            { id: 'v2', name: "Elden Starlight: Chronicles", votes: 4310, color: "from-cyber-purple to-indigo-500" },
+            { id: 'v3', name: "Apex Protocol: Zero Hour", votes: 2490, color: "from-cyber-pink to-rose-500" },
+            { id: 'v4', name: "Shadow of Hollow Lantern", votes: 1300, color: "from-emerald-400 to-teal-500" }
+        ];
+        let userVotedId = null;
+
+        // HÀM RENDER THẺ GAME
+        function renderGames(filter = 'all') {
+            const grid = document.getElementById('games-grid');
+            grid.innerHTML = '';
+
+            const filteredGames = filter === 'all' 
+                ? gamesData 
+                : gamesData.filter(game => game.genre === filter);
+
+            filteredGames.forEach(game => {
+                const card = document.createElement('div');
+                card.className = "bg-cyber-card border border-white/10 rounded-2xl overflow-hidden group hover:border-cyber-cyan/60 hover:shadow-[0_0_30px_rgba(0,240,255,0.15)] transition-all duration-300 flex flex-col justify-between";
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="${game.image}" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x500/0f1422/00f0ff?text=${encodeURIComponent(game.title)}';"
+                                 alt="${game.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-cyber-card via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 text-cyber-cyan text-xs font-semibold">
+                                ${game.genreLabel}
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-yellow-400 text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-star"></i> ${game.rating}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-gaming text-lg font-bold text-white group-hover:text-cyber-cyan transition-colors">${game.title}</h3>
+                            <p class="text-slate-400 text-sm mt-2 line-clamp-2 leading-relaxed">${game.shortDesc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/5">
+                        <span class="font-gaming text-sm font-bold text-white">${game.price}</span>
+                        <button onclick="openGameModal(${game.id})" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-cyber-cyan text-slate-200 hover:text-cyber-dark font-semibold text-xs transition-all flex items-center gap-2">
+                            Chi tiết <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // HÀM RENDER BẢNG XẾP HẠNG
+        function renderTopCharts() {
+            const list = document.getElementById('top-charts-list');
+            list.innerHTML = '';
+
+            topChartsData.forEach(item => {
+                let rankBadgeClass = "bg-white/5 text-slate-300 border-white/10";
+                if (item.rank === 1) rankBadgeClass = "bg-yellow-500/20 text-yellow-400 border-yellow-500/50 shadow-[0_0_15px_rgba(234,179,8,0.3)]";
+                if (item.rank === 2) rankBadgeClass = "bg-slate-300/20 text-slate-200 border-slate-300/50";
+                if (item.rank === 3) rankBadgeClass = "bg-amber-700/20 text-amber-500 border-amber-700/50";
+
+                let trendIcon = `<span class="text-slate-400"><i class="fa-solid fa-minus"></i> ${item.change}</span>`;
+                if (item.trend === 'up') trendIcon = `<span class="text-emerald-400"><i class="fa-solid fa-caret-up"></i> ${item.change}</span>`;
+                if (item.trend === 'down') trendIcon = `<span class="text-rose-400"><i class="fa-solid fa-caret-down"></i> ${item.change}</span>`;
+
+                const row = document.createElement('div');
+                row.className = "p-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.03] transition-colors";
+                row.innerHTML = `
+                    <div class="flex items-center gap-4 sm:gap-6">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl border ${rankBadgeClass} font-gaming font-black text-lg flex items-center justify-center shrink-0">
+                            #${item.rank}
+                        </div>
+                        <div>
+                            <h4 class="font-gaming font-bold text-white text-base sm:text-lg">${item.title}</h4>
+                            <span class="text-xs text-slate-400">${item.genre}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-6 sm:gap-10 pl-14 sm:pl-0">
+                        <div class="text-left sm:text-right">
+                            <div class="text-xs text-slate-400">Đang trực tuyến</div>
+                            <div class="font-gaming font-bold text-cyber-cyan text-sm">${item.players}</div>
+                        </div>
+                        <div class="text-xs font-bold w-16 text-right">
+                            ${trendIcon}
+                        </div>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // HÀM RENDER KHU VỰC BÌNH CHỌN
+        function renderVoting() {
+            const container = document.getElementById('voting-container');
+            const totalVotesEl = document.getElementById('total-votes-count');
+            const totalVotes = votingData.reduce((sum, item) => sum + item.votes, 0);
+            totalVotesEl.textContent = totalVotes.toLocaleString('vi-VN');
+
+            container.innerHTML = '';
+
+            votingData.forEach(item => {
+                const percent = totalVotes > 0 ? Math.round((item.votes / totalVotes) * 100) : 0;
+                const isSelected = userVotedId === item.id;
+
+                const btn = document.createElement('button');
+                btn.onclick = () => castVote(item.id);
+                btn.className = `w-full text-left p-4 rounded-2xl border transition-all relative overflow-hidden group ${
+                    isSelected 
+                        ? 'bg-cyber-cyan/10 border-cyber-cyan shadow-[0_0_20px_rgba(0,240,255,0.2)]' 
+                        : 'bg-white/5 border-white/10 hover:border-white/30'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="relative z-10 flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <span class="w-5 h-5 rounded-full border flex items-center justify-center ${isSelected ? 'border-cyber-cyan bg-cyber-cyan text-cyber-dark' : 'border-slate-500'}">
+                                ${isSelected ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                            </span>
+                            <span class="font-gaming font-bold text-sm sm:text-base text-white group-hover:text-cyber-cyan transition-colors">${item.name}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-gaming font-bold text-sm text-white">${percent}%</span>
+                            <span class="text-xs text-slate-400 ml-1">(${item.votes.toLocaleString('vi-VN')})</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 w-full bg-slate-800/80 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r ${item.color} h-full rounded-full transition-all duration-700" style="width: ${percent}%"></div>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        // XỬ LÝ BỎ PHIẾU
+        function castVote(id) {
+            if (userVotedId === id) {
+                showToast('Bạn đã bình chọn cho tựa game này rồi!', 'info');
+                return;
+            }
+            if (userVotedId) {
+                const prev = votingData.find(v => v.id === userVotedId);
+                if (prev) prev.votes--;
+            }
+            const current = votingData.find(v => v.id === id);
+            if (current) {
+                current.votes++;
+                userVotedId = id;
+                renderVoting();
+                showToast(`Đã ghi nhận phiếu bầu cho "${current.name}"!`, 'success');
+            }
+        }
+
+        // XỬ LÝ BỘ LỌC THỂ LOẠI
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-cyber-cyan', 'text-cyber-dark', 'shadow-[0_0_15px_rgba(0,240,255,0.4)]');
+                    b.classList.add('bg-cyber-card', 'text-slate-300', 'border', 'border-white/10');
+                });
+                btn.classList.remove('bg-cyber-card', 'text-slate-300', 'border', 'border-white/10');
+                btn.classList.add('bg-cyber-cyan', 'text-cyber-dark', 'shadow-[0_0_15px_rgba(0,240,255,0.4)]');
+                
+                renderGames(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // XỬ LÝ MODAL CHI TIẾT GAME
+        function openGameModal(gameId) {
+            const game = gamesData.find(g => g.id === gameId);
+            if (!game) return;
+
+            document.getElementById('modal-game-img').src = game.image;
+            document.getElementById('modal-game-genre').textContent = game.genreLabel;
+            document.getElementById('modal-game-title').textContent = game.title;
+            document.getElementById('modal-game-rating').textContent = `${game.rating}/5.0`;
+            document.getElementById('modal-game-dev').textContent = game.dev;
+            document.getElementById('modal-game-price').textContent = game.price;
+            document.getElementById('modal-game-desc').textContent = game.fullDesc;
+
+            const modal = document.getElementById('game-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGameModal() {
+            const modal = document.getElementById('game-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadGameAction() {
+            const title = document.getElementById('modal-game-title').textContent;
+            closeGameModal();
+            showToast(`Đang khởi tạo trình tải xuống cho ${title}...`, 'success');
+        }
+
+        // XỬ LÝ MODAL TRAILER
+        function openTrailerModal(title) {
+            document.getElementById('trailer-title').textContent = `${title} - Official Trailer`;
+            const modal = document.getElementById('trailer-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTrailerModal() {
+            const modal = document.getElementById('trailer-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // XỬ LÝ ĐIỀU KHOẢN AI TẠI VIỆT NAM
+        function openAiTermsModal() {
+            const modal = document.getElementById('ai-terms-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAiTermsModal() {
+            const modal = document.getElementById('ai-terms-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function acceptAiTerms() {
+            localStorage.setItem('nexus_vn_ai_terms_accepted', 'true');
+            document.getElementById('ai-consent-banner').classList.add('hidden');
+            closeAiTermsModal();
+            showToast('Cảm ơn bạn đã xác nhận đồng ý Điều khoản AI tại Việt Nam!', 'success');
+        }
+
+        // XỬ LÝ MENU MOBILE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // XỬ LÝ ĐĂNG NHẬP & FORM NHẬN TIN
+        function openAuthModal() {
+            showToast('Cổng kết nối tài khoản Nexus ID đang sẵn sàng!', 'info');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Đăng ký thành công! Kiểm tra hộp thư để nhận Giftcode Tân Thủ.', 'success');
+        }
+
+        // HỆ THỐNG THÔNG BÁO TOAST (KHÔNG DÙNG ALERT)
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const borderColor = type === 'success' ? 'border-emerald-400' : 'border-cyber-cyan';
+            const icon = type === 'success' 
+                ? '<i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>' 
+                : '<i class="fa-solid fa-bolt text-cyber-cyan text-lg"></i>';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-cyber-card/95 backdrop-blur-md border ${borderColor} text-white text-sm shadow-2xl transform transition-all duration-300 translate-y-4 opacity-0`;
+            toast.innerHTML = `${icon} <span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Đóng modal khi click ra ngoài vùng nội dung
+        window.addEventListener('click', (e) => {
+            const gameModal = document.getElementById('game-modal');
+            const trailerModal = document.getElementById('trailer-modal');
+            const aiTermsModal = document.getElementById('ai-terms-modal');
+            if (e.target === gameModal) closeGameModal();
+            if (e.target === trailerModal) closeTrailerModal();
+            if (e.target === aiTermsModal) closeAiTermsModal();
+        });
+
+        // KHỞI TẠO DỮ LIỆU KHI TẢI TRANG
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGames('all');
+            renderTopCharts();
+            renderVoting();
+
+            // Hiển thị banner xác nhận điều khoản AI nếu người dùng chưa đồng ý
+            if (!localStorage.getItem('nexus_vn_ai_terms_accepted')) {
+                setTimeout(() => {
+                    document.getElementById('ai-consent-banner').classList.remove('hidden');
+                }, 800);
+            }
+        });
+    </script>
+</body>
+</html>
